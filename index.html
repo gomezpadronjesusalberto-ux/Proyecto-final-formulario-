@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Final - Formulario Web y Portafolio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .header h1 {
+            color: #1a365d;
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            flex: 1;
+            min-width: 320px;
+        }
+        .card h2 {
+            font-size: 18px;
+            color: #2b6cb0;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3182ce;
+        }
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-submit {
+            background-color: #2b6cb0;
+            color: white;
+            flex: 1;
+        }
+        .btn-submit:hover {
+            background-color: #1a4971;
+        }
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+        .btn-reset:hover {
+            background-color: #cbd5e0;
+        }
+        .status-msg {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            display: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .success {
+            background-color: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+        .portfolio-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .portfolio-item h3 {
+            margin: 0 0 4px 0;
+            font-size: 15px;
+            color: #2d3748;
+        }
+        .portfolio-item p {
+            margin: 0;
+            font-size: 13px;
+            color: #718096;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #edf2f7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Proyecto Final: Formulario Web de Captura y Portafolio Digital</h1>
+        <p><strong>Estudiante:</strong> Jesús Alberto Gómez Padrón | <strong>UNIPAP</strong> - Contaduría Pública</p>
+    </div>
+
+    <div class="container">
+        <!-- SECCIÓN 1: FORMULARIO -->
+        <div class="card">
+            <h2>Formulario de Solicitud de Crédito / Clientes</h2>
+            <form id="creditForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo / Razón Social *</label>
+                    <input type="text" id="nombre" required placeholder="Ej: Jesús Alberto Gómez Padrón">
+                </div>
+
+                <div class="form-group">
+                    <label for="documento">Cédula / RIF *</label>
+                    <input type="text" id="documento" required placeholder="Ej: V-12345678 o J-123456789" pattern="^[VEJvej]-\d{6,9}$" title="Formato: V-12345678 o J-123456789">
+                </div>
+
+                <div class="form-group">
+                    <label for="correo">Correo Electrónico *</label>
+                    <input type="email" id="correo" required placeholder="ejemplo@correo.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono de Contacto *</label>
+                    <input type="tel" id="telefono" required placeholder="Ej: 04141234567" pattern="[0-9]{11}" title="Ingrese 11 dígitos sin espacios ni guiones">
+                </div>
+
+                <div class="form-group">
+                    <label for="tipoSolicitud">Tipo de Solicitud *</label>
+                    <select id="tipoSolicitud" required>
+                        <option value="">-- Seleccione una opción --</option>
+                        <option value="Crédito Comercial">Solicitud de Crédito Comercial</option>
+                        <option value="Crédito Agrícola">Solicitud de Crédito Agrícola / Ganadero</option>
+                        <option value="Registro de Cliente">Registro de Nuevo Cliente</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="estado">Estado / Región *</label>
+                    <select id="estado" required>
+                        <option value="">-- Seleccione un estado --</option>
+                        <option value="Aragua">Aragua</option>
+                        <option value="Carabobo">Carabobo</option>
+                        <option value="Distrito Capital">Distrito Capital</option>
+                        <option value="Miranda">Miranda</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="monto">Monto Solicitado (USD) *</label>
+                    <input type="number" id="monto" required min="50" step="0.01" placeholder="Ej: 1500.00">
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Cliente *</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="tipoCliente" value="Individual" checked> Individual</label>
+                        <label><input type="radio" name="tipoCliente" value="Empresa"> Empresa</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="comentarios">Propósito del Crédito / Comentarios</label>
+                    <textarea id="comentarios" rows="3" placeholder="Describa brevemente el uso de los fondos..."></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn-submit">Enviar Datos</button>
+                    <button type="reset" class="btn-reset" onclick="ocultarMensaje()">Limpiar</button>
+                </div>
+
+                <div id="mensajeEstado" class="status-msg success"></div>
+            </form>
+        </div>
+
+        <!-- SECCIÓN 2: PORTAFOLIO Y BASE DE DATOS -->
+        <div class="card">
+            <h2>Portafolio Digital y Base de Datos (Unidad 1)</h2>
+            
+            <div class="portfolio-item">
+                <h3>📂 Código Fuente HTML5 & CSS3</h3>
+                <p>Formulario interactivo con validación nativa de campos (required, pattern, email, number) para automatizar la captura de datos administrativos.</p>
+            </div>
+
+            <div class="portfolio-item">
+                <h3>🗄️ Sistema de Base de Datos Local</h3>
+                <p>Almacenamiento automático en el navegador (localStorage) que registra las solicitudes enviadas en tiempo real.</p>
+            </div>
+
+            <h3 style="margin-top: 20px; font-size: 15px;">Registros Guardados Recientemente:</h3>
+            <table id="tablaRegistros">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Solicitud</th>
+                        <th>Monto ($)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Aquí se llenan los datos automáticamente -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('creditForm');
+        const mensaje = document.getElementById('mensajeEstado');
+        const tbody = document.querySelector('#tablaRegistros tbody');
+
+        // Cargar registros guardados al abrir la página
+        document.addEventListener('DOMContentLoaded', mostrarRegistros);
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita que la página se recargue
+
+            const registro = {
+                nombre: document.getElementById('nombre').value,
+                documento: document.getElementById('documento').value,
+                tipoSolicitud: document.getElementById('tipoSolicitud').value,
+                monto: parseFloat(document.getElementById('monto').value).toFixed(2)
+            };
+
+            // Guardar en localStorage (simulación de base de datos)
+            let registros = JSON.parse(localStorage.getItem('solicitudes')) || [];
+            registros.push(registro);
+            localStorage.setItem('solicitudes', JSON.stringify(registros));
+
+            // Mostrar confirmación
+            mensaje.style.display = 'block';
+            mensaje.textContent = '✅ ¡Validación exitosa! Solicitud de ' + registro.nombre + ' registrada en la base de datos.';
+            
+            mostrarRegistros();
+            form.reset();
+        });
+
+        function mostrarRegistros() {
+            let registros = JSON.parse(localStorage.getItem('solicitudes')) || [];
+            tbody.innerHTML = '';
+
+            if (registros.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#888;">Sin registros aún</td></tr>';
+                return;
+            }
+
+            registros.forEach(reg => {
+                const fila = `<tr>
+                    <td>${reg.nombre}</td>
+                    <td>${reg.tipoSolicitud}</td>
+                    <td>$${reg.monto}</td>
+                </tr>`;
+                tbody.innerHTML += fila;
+            });
+        }
+
+        function ocultarMensaje() {
+            mensaje.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
